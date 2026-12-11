@@ -3,11 +3,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 import C from './site.config.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, 'public');
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+const ASSET_V = crypto.createHash('md5').update(['style.css', 'main.js', 'scenes.js'].map(f => fs.readFileSync(path.join(ROOT, 'static/assets', f))).join('')).digest('hex').slice(0, 8);
 
 // ---------- helpers ----------
 const u = p => C.basePath + p;                     // internal URL
@@ -90,7 +92,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${u('/assets/style.css')}?v=${BUILD_DATE}">
+<link rel="stylesheet" href="${u('/assets/style.css')}?v=${ASSET_V}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>`;
 }
@@ -136,11 +138,11 @@ function footer() {
     <span>Information on this site about Pakistani law is educational and is not legal advice or a solicitation. <a href="${u('/legal/')}">Read the disclaimer</a>.</span>
   </div>
 </div></footer>
-<script src="${u('/assets/main.js')}?v=${BUILD_DATE}" defer></script>
+<script src="${u('/assets/main.js')}?v=${ASSET_V}" defer></script>
 </body></html>`;
 }
 
-const page = (meta, body) => `${head(meta)}\n<body>\n${header(meta.pathname)}\n<main id="main">\n${body}\n</main>\n${footer()}`.replace('</body>', body.includes('scene3d') ? `<script type="module" src="${u('/assets/scenes.js')}?v=${BUILD_DATE}"></script>\n</body>` : '</body>');
+const page = (meta, body) => `${head(meta)}\n<body>\n${header(meta.pathname)}\n<main id="main">\n${body}\n</main>\n${footer()}`.replace('</body>', body.includes('scene3d') ? `<script type="module" src="${u('/assets/scenes.js')}?v=${ASSET_V}"></script>\n</body>` : '</body>');
 
 const crumbSchema = items => ({
   '@type': 'BreadcrumbList',
@@ -794,7 +796,7 @@ function globalFinance() {
   <span>© ${new Date().getFullYear()} ${esc(C.fullName)} · Services delivered through ${F.ssm.name}, Karachi, Pakistan.</span>
   <span><a href="${u('/legal/')}">Disclaimer &amp; privacy</a> · <a href="${u('/')}">Main site</a></span>
 </div></footer>
-<script src="${u('/assets/main.js')}?v=${BUILD_DATE}" defer></script>
+<script src="${u('/assets/main.js')}?v=${ASSET_V}" defer></script>
 </body></html>`;
 }
 
