@@ -328,7 +328,7 @@ const taxCorporate = () => vertical({
   pathname: '/tax-corporate/', cat: 'tax', edu: true,
   metaTitle: 'FBR & SRB Tax, Audits, Appeals & SECP Compliance in Pakistan | Sarosh Sultan',
   metaDesc: 'Income tax and sales tax filings, FBR and SRB notices, audits and appeals, SECP incorporation and secretarial compliance, trademarks and regulatory licensing, via SS Moosa Associates and DeTax.',
-  eyebrow: 'Tax & Corporate', img: 'tax', imgAlt: 'Muhammad Sarosh Sultan in a dark suit, thoughtful pose',
+  eyebrow: 'Tax & Corporate', img: 'tax', imgAlt: 'Muhammad Sarosh Sultan in a thoughtful pose, hand at his chin',
   h1: 'Tax and compliance, <em>handled before</em> it becomes a dispute.',
   lede: 'From routine filings to notices, audits and appeals before the FBR and SRB, plus company formation and corporate housekeeping with the SECP. Tax work runs through SS Moosa Associates; corporate, IP and licensing through DeTax Pvt. Ltd.',
   firmNote: 'SS Moosa Associates · DeTax Pvt. Ltd.',
@@ -400,7 +400,7 @@ const aiAutomation = () => vertical({
   pathname: '/ai-automation/', cat: 'ai',
   metaTitle: 'AI Agents, CRM & Workflow Automation for Service Businesses | Sarosh Sultan',
   metaDesc: 'Custom CRM architecture, legal-tech and tax-tech automation, and AI agent integration for law firms, accounting practices and service businesses. Zero-bloat systems that remove repetitive work.',
-  eyebrow: 'AI & Systems', img: 'ai', imgAlt: 'Muhammad Sarosh Sultan smiling with arms crossed', imgColor: false,
+  eyebrow: 'AI & Systems', img: 'ai', imgAlt: 'Muhammad Sarosh Sultan smiling, in a brown linen shirt', imgColor: true,
   h1: 'Zero-bloat systems. <em>AI that does real work.</em>',
   lede: 'Built by a practitioner, not a vendor. I design the workflows, CRMs and AI agents my own firms run on, and build the same for law firms, accounting practices, clinics and other service businesses. Delivered through DeTax Pvt. Ltd.',
   firmNote: 'DeTax Pvt. Ltd. · detac.pk',
@@ -442,7 +442,7 @@ function about() {
   <div class="hero-grid" style="margin-top:20px">
     <div><span class="eyebrow">About</span><h1>Advocate. Tax attorney. <em>Systems builder.</em></h1>
     <p class="lede">Muhammad Sarosh Sultan is a Karachi-based advocate whose practice spans tax, litigation, corporate compliance, cross-border accounting and AI-driven operations, delivered through three specialised firms.</p></div>
-    <figure class="hero-photo"><img src="${u('/img/portrait.webp')}" alt="Professional portrait of Muhammad Sarosh Sultan in a grey suit" width="896" height="1112" style="filter:none"><figcaption><span>Karachi, Pakistan</span></figcaption></figure>
+    <figure class="hero-photo"><img src="${u('/img/portrait.webp')}" alt="Muhammad Sarosh Sultan seated in a brown suit" width="896" height="1112" style="filter:none"><figcaption><span>Karachi, Pakistan</span></figcaption></figure>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
@@ -455,7 +455,7 @@ function about() {
       <p>The thread running through all of it is a belief that professional services should be faster and clearer than they usually are. Sarosh completed advanced AI master classes in automation and AI agents, and now designs and builds the agents and workflows his own firms run on.</p>
       <p>${C.linkedin ? `<a class="link-arrow" href="${C.linkedin}" target="_blank" rel="noopener">Connect on LinkedIn ${ARR}</a>` : `LinkedIn: ${ph('add LinkedIn URL')}`}</p>
     </div>
-    <figure class="photo rv"><img src="${u('/img/about.webp')}" alt="Muhammad Sarosh Sultan adjusting his watch" loading="lazy" width="900" height="1039"></figure>
+    <figure class="photo rv"><img src="${u('/img/about.webp')}" alt="Muhammad Sarosh Sultan seated in a dark suit" loading="lazy" width="900" height="1039"></figure>
   </div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
