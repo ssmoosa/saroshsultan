@@ -31,6 +31,21 @@ const copyDir = (src, dst) => {
   }
 };
 
+
+// ---------- non-portrait visuals: line glyphs + "dossier" panels ----------
+const DOSSIER = {
+  lit: { code: '01 / LIT', label: 'Litigation &amp; ADR', rows: [['CPC', 'Code of Civil Procedure, 1908'], ['CrPC', 'Code of Criminal Procedure, 1898'], ['FIO', 'Financial Institutions (Recovery of Finances) Ord., 2001'], ['INS', 'Insurance Ordinance, 2000'], ['ARB', 'Arbitration Act, 1940']], firm: 'lv' },
+  tax: { code: '02 / TAX', label: 'Tax &amp; Corporate', rows: [['ITO', 'Income Tax Ordinance, 2001'], ['STA', 'Sales Tax Act, 1990'], ['SST', 'Sindh Sales Tax on Services Act, 2011'], ['CA', 'Companies Act, 2017'], ['TMO', 'Trade Marks Ordinance, 2001']], firm: 'ssm', firm2: 'dt' },
+  fin: { code: '03 / FIN', label: 'Global Accounting', rows: [['GL', 'QuickBooks Online · Xero'], ['PAY', 'Gusto · ADP · Xero Payroll'], ['PSP', 'Stripe · Square · PayPal · Shopify'], ['CLOSE', 'Fixed monthly close calendar'], ['RPT', 'P&amp;L · balance sheet · cash · KPIs']], firm: 'ssm' },
+  ai: { code: '04 / SYS', label: 'AI &amp; Systems', rows: [['CRM', 'Pipelines, intake &amp; matter records'], ['LLM', 'Agents on Claude · GPT'], ['DOC', 'Document extraction pipelines'], ['FLOW', 'Low-code workflow automation'], ['BI', 'Live dashboards &amp; reporting']], firm: 'dt' },
+};
+const scene3d = (k, cls = '') => `<div class="scene3d ${cls}" data-scene="${k}" role="img" aria-label="Animated 3D illustration: ${DOSSIER[k].label}"></div>`;
+const dossier = (k, big = true) => { const d = DOSSIER[k]; return big ? `<aside class="dossier" aria-label="${d.label}">
+  <div class="dossier-top"><span class="code">${d.code}</span><span class="code">${d.label}</span></div>
+  ${scene3d(k)}
+  <div class="dossier-firm"><span class="code">Handled by</span>${firmLink(d.firm)}${d.firm2 ? ` · ${firmLink(d.firm2)}` : ''}</div>
+</aside>` : `<div class="firm-tag"><span class="code">Handled by</span>${firmLink(d.firm)}${d.firm2 ? `<br>${firmLink(d.firm2)}` : ''}</div>`; };
+
 const PERSON = {
   '@type': 'Person', '@id': abs('/#person'), name: C.fullName, alternateName: 'Muhammad Sarosh Sultan',
   jobTitle: 'Advocate & Tax Attorney', url: abs('/'), image: abs('/img/hero.webp'),
@@ -125,7 +140,7 @@ function footer() {
 </body></html>`;
 }
 
-const page = (meta, body) => `${head(meta)}\n<body>\n${header(meta.pathname)}\n<main id="main">\n${body}\n</main>\n${footer()}`;
+const page = (meta, body) => `${head(meta)}\n<body>\n${header(meta.pathname)}\n<main id="main">\n${body}\n</main>\n${footer()}`.replace('</body>', body.includes('scene3d') ? `<script type="module" src="${u('/assets/scenes.js')}?v=${BUILD_DATE}"></script>\n</body>` : '</body>');
 
 const crumbSchema = items => ({
   '@type': 'BreadcrumbList',
@@ -153,18 +168,17 @@ const postsBy = cat => posts.filter(p => p.cat === cat);
 // PAGE: HOME
 // ============================================================
 const ROUTES = [
-  { id: 'r-lit', code: '01', name: 'A dispute or case', sub: 'Civil, criminal, banking court, insurance, ADR', title: 'Litigation &amp; <em>dispute resolution</em>', text: 'Understand the forum, the procedure and the timelines before you make your next move. Educational guides and firm details for disputes in Pakistan.', items: ['Civil, property &amp; commercial disputes', 'Criminal law and procedure', 'Banking Court (FIO 2001) matters', 'Insurance claims litigation', 'Arbitration &amp; mediation', 'Appeals'], firm: 'lv', img: 'litigation', href: '/litigation/', cta: 'Explore litigation &amp; ADR' },
-  { id: 'r-tax', code: '02', name: 'A tax or compliance issue', sub: 'FBR, SRB, SECP, trademarks, licensing', title: 'Tax &amp; <em>corporate compliance</em>', text: 'Notices, audits and appeals before the FBR and SRB. Company incorporation, secretarial compliance, IP and licensing through SECP and IPO-Pakistan.', items: ['Income tax &amp; sales tax filings', 'FBR / SRB notices &amp; audits', 'Appeals before CIR(A) &amp; ATIR', 'SECP incorporation &amp; restructuring', 'Trademark &amp; IP registration', 'Regulatory licensing'], firm: 'ssm', firm2: 'dt', img: 'tax', href: '/tax-corporate/', cta: 'Explore tax &amp; corporate' },
-  { id: 'r-fin', code: '03', name: 'Books, payroll or a vCFO', sub: 'For US, UK, Canada &amp; Pakistan SMEs', title: 'Global accounting &amp; <em>virtual CFO</em>', text: 'A dedicated, Karachi-based finance team working inside your QuickBooks or Xero. Clean, tax-ready books on a fixed monthly close calendar.', items: ['Bookkeeping in QuickBooks &amp; Xero', 'Bank &amp; card reconciliations', 'Payroll processing', 'AP / AR management', 'Monthly management reporting', 'Audit &amp; year-end support'], firm: 'ssm', img: 'finance', href: '/global-finance/', cta: 'See the offer for SMEs', color: true },
-  { id: 'r-ai', code: '04', name: 'Systems, CRM or AI agents', sub: 'Legal-tech, tax-tech, workflow automation', title: 'IT consulting &amp; <em>AI automation</em>', text: 'Zero-bloat operating systems for service businesses: CRM architecture, document automation and AI agents that remove repetitive work.', items: ['Custom CRM architecture', 'Legal-tech &amp; tax-tech automation', 'AI agent design &amp; integration', 'Document processing pipelines', 'Reporting dashboards', 'Process audits'], firm: 'dt', img: 'ai', href: '/ai-automation/', cta: 'Explore AI &amp; systems', color: true },
+  { id: 'r-lit', key: 'lit', code: '01', name: 'A dispute or case', sub: 'Civil, criminal, banking court, insurance, ADR', title: 'Litigation &amp; <em>dispute resolution</em>', text: 'Understand the forum, the procedure and the timelines before you make your next move. Educational guides and firm details for disputes in Pakistan.', items: ['Civil, property &amp; commercial disputes', 'Criminal law and procedure', 'Banking Court (FIO 2001) matters', 'Insurance claims litigation', 'Arbitration &amp; mediation', 'Appeals'], firm: 'lv', img: 'litigation', href: '/litigation/', cta: 'Explore litigation &amp; ADR' },
+  { id: 'r-tax', key: 'tax', code: '02', name: 'A tax or compliance issue', sub: 'FBR, SRB, SECP, trademarks, licensing', title: 'Tax &amp; <em>corporate compliance</em>', text: 'Notices, audits and appeals before the FBR and SRB. Company incorporation, secretarial compliance, IP and licensing through SECP and IPO-Pakistan.', items: ['Income tax &amp; sales tax filings', 'FBR / SRB notices &amp; audits', 'Appeals before CIR(A) &amp; ATIR', 'SECP incorporation &amp; restructuring', 'Trademark &amp; IP registration', 'Regulatory licensing'], firm: 'ssm', firm2: 'dt', img: 'tax', href: '/tax-corporate/', cta: 'Explore tax &amp; corporate' },
+  { id: 'r-fin', key: 'fin', code: '03', name: 'Books, payroll or a vCFO', sub: 'For US, UK, Canada &amp; Pakistan SMEs', title: 'Global accounting &amp; <em>virtual CFO</em>', text: 'A dedicated, Karachi-based finance team working inside your QuickBooks or Xero. Clean, tax-ready books on a fixed monthly close calendar.', items: ['Bookkeeping in QuickBooks &amp; Xero', 'Bank &amp; card reconciliations', 'Payroll processing', 'AP / AR management', 'Monthly management reporting', 'Audit &amp; year-end support'], firm: 'ssm', img: 'finance', href: '/global-finance/', cta: 'See the offer for SMEs', color: true },
+  { id: 'r-ai', key: 'ai', code: '04', name: 'Systems, CRM or AI agents', sub: 'Legal-tech, tax-tech, workflow automation', title: 'IT consulting &amp; <em>AI automation</em>', text: 'Zero-bloat operating systems for service businesses: CRM architecture, document automation and AI agents that remove repetitive work.', items: ['Custom CRM architecture', 'Legal-tech &amp; tax-tech automation', 'AI agent design &amp; integration', 'Document processing pipelines', 'Reporting dashboards', 'Process audits'], firm: 'dt', img: 'ai', href: '/ai-automation/', cta: 'Explore AI &amp; systems', color: true },
 ];
 
 function home() {
   const panels = ROUTES.map((r, i) => `<div class="panel${i === 0 ? ' on' : ''}" id="${r.id}" role="tabpanel" aria-labelledby="${r.id}-t">
     <div><span class="code">Route ${r.code}</span><h3>${r.title}</h3><p class="muted">${r.text}</p><ul>${r.items.map(x => `<li>${x}</li>`).join('')}</ul>
     <div class="panel-actions"><a class="btn btn-brass" href="${u(r.href)}">${r.cta} ${ARR}</a></div></div>
-    <div class="firm"><img src="${u(`/img/${r.img}-sm.webp`)}" alt="" loading="lazy" width="480" height="640"${r.color ? ' style="filter:none"' : ''}>
-      <div class="firm-tag"><span class="code">Handled by</span>${firmLink(r.firm)}${r.firm2 ? `<br>${firmLink(r.firm2)}` : ''}</div></div>
+    <div class="firm">${dossier(r.key, false)}</div>
   </div>`).join('\n');
 
   const body = `
@@ -211,16 +225,16 @@ function home() {
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="sec-head rv"><div><span class="eyebrow">Disciplines</span><h2>Four verticals, <em>one operating system.</em></h2></div><p>Every vertical runs on documented workflows and automation. That's how a Karachi-based team delivers the turnaround and consistency international clients expect.</p></div>
   <div class="verticals">
-    <a class="v-card rv" href="${u('/litigation/')}"><div class="txt"><span class="mode">01 · Pakistan · Educational</span><h3>Litigation &amp; ADR</h3><p>Civil, property, criminal, Banking Court and insurance disputes, arbitration and mediation. Guides to how each forum works.</p><span class="link-arrow">Explore ${ARR}</span></div><img src="${u('/img/litigation-sm.webp')}" alt="" loading="lazy"></a>
-    <a class="v-card rv" href="${u('/tax-corporate/')}"><div class="txt"><span class="mode">02 · Pakistan</span><h3>Tax &amp; Corporate</h3><p>FBR and SRB filings, notices, audits and appeals. SECP incorporation, secretarial work, trademarks and licensing.</p><span class="link-arrow">Explore ${ARR}</span></div><img src="${u('/img/tax-sm.webp')}" alt="" loading="lazy"></a>
-    <a class="v-card rv" href="${u('/accounting/')}"><div class="txt"><span class="mode">03 · USA · UK · Canada · Pakistan</span><h3>Global Accounting &amp; vCFO</h3><p>QuickBooks and Xero bookkeeping, payroll, AP/AR and reporting for SMEs, clinics and startups.</p><span class="link-arrow">Explore ${ARR}</span></div><img src="${u('/img/finance2-sm.webp')}" alt="" loading="lazy"></a>
-    <a class="v-card rv" href="${u('/ai-automation/')}"><div class="txt"><span class="mode">04 · Global</span><h3>AI &amp; Systems</h3><p>CRM architecture, legal-tech and tax-tech automation, and AI agents for service businesses.</p><span class="link-arrow">Explore ${ARR}</span></div><img src="${u('/img/about2-sm.webp')}" alt="" loading="lazy"></a>
+    <a class="v-card rv" href="${u('/litigation/')}"><div class="txt"><span class="mode">01 · Pakistan · Educational</span><h3>Litigation &amp; ADR</h3><p>Civil, property, criminal, Banking Court and insurance disputes, arbitration and mediation. Guides to how each forum works.</p><span class="link-arrow">Explore ${ARR}</span></div>${scene3d('lit', 'v-scene')}</a>
+    <a class="v-card rv" href="${u('/tax-corporate/')}"><div class="txt"><span class="mode">02 · Pakistan</span><h3>Tax &amp; Corporate</h3><p>FBR and SRB filings, notices, audits and appeals. SECP incorporation, secretarial work, trademarks and licensing.</p><span class="link-arrow">Explore ${ARR}</span></div>${scene3d('tax', 'v-scene')}</a>
+    <a class="v-card rv" href="${u('/accounting/')}"><div class="txt"><span class="mode">03 · USA · UK · Canada · Pakistan</span><h3>Global Accounting &amp; vCFO</h3><p>QuickBooks and Xero bookkeeping, payroll, AP/AR and reporting for SMEs, clinics and startups.</p><span class="link-arrow">Explore ${ARR}</span></div>${scene3d('fin', 'v-scene')}</a>
+    <a class="v-card rv" href="${u('/ai-automation/')}"><div class="txt"><span class="mode">04 · Global</span><h3>AI &amp; Systems</h3><p>CRM architecture, legal-tech and tax-tech automation, and AI agents for service businesses.</p><span class="link-arrow">Explore ${ARR}</span></div>${scene3d('ai', 'v-scene')}</a>
   </div>
 </div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="split">
-    <figure class="photo rv"><img src="${u('/img/profile.webp')}" alt="Profile portrait of Muhammad Sarosh Sultan" loading="lazy" width="900" height="1039"></figure>
+    <blockquote class="pull rv"><p>“Professional services should be <em>faster and clearer</em> than they usually are. Systems make that possible.”</p><footer><span class="code">Muhammad Sarosh Sultan · Principal</span></footer></blockquote>
     <div class="prose rv">
       <span class="eyebrow">The principal</span>
       <h2 style="margin:16px 0 26px">A managing partner who <em>builds the systems</em> himself.</h2>
@@ -250,7 +264,7 @@ ${ctaBand('Not sure where your matter <em>fits?</em>', 'Send a short note descri
 // ============================================================
 // Vertical page template
 // ============================================================
-function vertical({ pathname, metaTitle, metaDesc, eyebrow, h1, lede, img, imgAlt, imgColor, blocks, process, faqs, cat, firmNote, cta, edu }) {
+function vertical({ dkey, pathname, metaTitle, metaDesc, eyebrow, h1, lede, img, imgAlt, imgColor, blocks, process, faqs, cat, firmNote, cta, edu }) {
   const related = postsBy(cat);
   const body = `
 <section class="hero"><div class="wrap">
@@ -258,7 +272,7 @@ function vertical({ pathname, metaTitle, metaDesc, eyebrow, h1, lede, img, imgAl
   <div class="hero-grid" style="margin-top:20px">
     <div><span class="eyebrow">${esc(eyebrow)}</span><h1>${h1}</h1><p class="lede">${lede}</p>
       <div class="hero-ctas">${cta.hero}</div></div>
-    <figure class="hero-photo"><img src="${u(`/img/${img}.webp`)}" alt="${esc(imgAlt)}" width="900" height="1200" fetchpriority="high"${imgColor ? ' style="filter:none"' : ''}><figcaption><span>${firmNote}</span></figcaption></figure>
+    ${dossier(dkey)}
   </div>
 </div></section>
 
@@ -292,7 +306,7 @@ const litigation = () => vertical({
   pathname: '/litigation/', cat: 'litigation', edu: true,
   metaTitle: 'Litigation & ADR in Pakistan: Civil, Criminal, Banking Court | Sarosh Sultan',
   metaDesc: 'Educational guide to litigation and dispute resolution in Pakistan: civil and property disputes, criminal procedure, Banking Court (FIO 2001), insurance claims, arbitration and mediation.',
-  eyebrow: 'Litigation & ADR', img: 'litigation', imgAlt: 'Muhammad Sarosh Sultan, hands steepled, in black and white',
+  eyebrow: 'Litigation & ADR', dkey: 'lit',
   h1: 'How disputes <em>actually move</em> through Pakistan\'s courts.',
   lede: 'A practical, educational overview of the main forums and procedures: which court hears what, the steps that matter most, and where alternative dispute resolution fits in. Litigation matters are handled through Law Vista LLP.',
   firmNote: 'Law Vista LLP · law-vista.com',
@@ -328,7 +342,7 @@ const taxCorporate = () => vertical({
   pathname: '/tax-corporate/', cat: 'tax', edu: true,
   metaTitle: 'FBR & SRB Tax, Audits, Appeals & SECP Compliance in Pakistan | Sarosh Sultan',
   metaDesc: 'Income tax and sales tax filings, FBR and SRB notices, audits and appeals, SECP incorporation and secretarial compliance, trademarks and regulatory licensing, via SS Moosa Associates and DeTax.',
-  eyebrow: 'Tax & Corporate', img: 'tax', imgAlt: 'Muhammad Sarosh Sultan in a thoughtful pose, hand at his chin',
+  eyebrow: 'Tax & Corporate', dkey: 'tax',
   h1: 'Tax and compliance, <em>handled before</em> it becomes a dispute.',
   lede: 'From routine filings to notices, audits and appeals before the FBR and SRB, plus company formation and corporate housekeeping with the SECP. Tax work runs through SS Moosa Associates; corporate, IP and licensing through DeTax Pvt. Ltd.',
   firmNote: 'SS Moosa Associates · DeTax Pvt. Ltd.',
@@ -364,7 +378,7 @@ const accounting = () => vertical({
   pathname: '/accounting/', cat: 'finance',
   metaTitle: 'Outsourced Bookkeeping, Payroll & Virtual CFO for US, UK & Canada SMEs | Sarosh Sultan',
   metaDesc: 'QuickBooks and Xero bookkeeping, reconciliations, payroll, AP/AR and monthly reporting for SMEs, clinics and startups in the USA, UK, Canada and Pakistan. Dedicated team, fixed monthly close.',
-  eyebrow: 'Global Accounting & vCFO', img: 'finance2', imgAlt: 'Muhammad Sarosh Sultan smiling, in a grey suit and tie', imgColor: true,
+  eyebrow: 'Global Accounting & vCFO', dkey: 'fin',
   h1: 'Clean, tax-ready books. <em>Every month.</em>',
   lede: 'A dedicated finance team for SMEs, clinics and startups in the USA, UK, Canada and Pakistan, working inside your QuickBooks or Xero on a fixed close calendar, with an owner-level point of contact.',
   firmNote: 'Delivered by SS Moosa Associates',
@@ -400,7 +414,7 @@ const aiAutomation = () => vertical({
   pathname: '/ai-automation/', cat: 'ai',
   metaTitle: 'AI Agents, CRM & Workflow Automation for Service Businesses | Sarosh Sultan',
   metaDesc: 'Custom CRM architecture, legal-tech and tax-tech automation, and AI agent integration for law firms, accounting practices and service businesses. Zero-bloat systems that remove repetitive work.',
-  eyebrow: 'AI & Systems', img: 'ai', imgAlt: 'Muhammad Sarosh Sultan smiling, in a brown linen shirt', imgColor: true,
+  eyebrow: 'AI & Systems', dkey: 'ai',
   h1: 'Zero-bloat systems. <em>AI that does real work.</em>',
   lede: 'Built by a practitioner, not a vendor. I design the workflows, CRMs and AI agents my own firms run on, and build the same for law firms, accounting practices, clinics and other service businesses. Delivered through DeTax Pvt. Ltd.',
   firmNote: 'DeTax Pvt. Ltd. · detac.pk',
@@ -455,7 +469,14 @@ function about() {
       <p>The thread running through all of it is a belief that professional services should be faster and clearer than they usually are. Sarosh completed advanced AI master classes in automation and AI agents, and now designs and builds the agents and workflows his own firms run on.</p>
       <p>${C.linkedin ? `<a class="link-arrow" href="${C.linkedin}" target="_blank" rel="noopener">Connect on LinkedIn ${ARR}</a>` : `LinkedIn: ${ph('add LinkedIn URL')}`}</p>
     </div>
-    <figure class="photo rv"><img src="${u('/img/about.webp')}" alt="Muhammad Sarosh Sultan seated in a dark suit" loading="lazy" width="900" height="1039"></figure>
+    <aside class="facts rv"><span class="code">At a glance</span><dl>
+      <div><dt>Base</dt><dd>Karachi, Pakistan (PKT, UTC+5)</dd></div>
+      <div><dt>In practice</dt><dd>10+ years in tax, audit &amp; advocacy</dd></div>
+      <div><dt>Founded</dt><dd>SS Moosa Associates, 2016</dd></div>
+      <div><dt>Firms</dt><dd>SS Moosa Associates · Law Vista LLP · DeTax Pvt. Ltd.</dd></div>
+      <div><dt>Markets</dt><dd>Pakistan · USA · UK · Canada</dd></div>
+      <div><dt>Builds with</dt><dd>Claude · GPT · low-code automation · CRMs</dd></div>
+    </dl></aside>
   </div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
@@ -700,7 +721,14 @@ function globalFinance() {
 
 <section class="sec band"><div class="wrap">
   <div class="split">
-    <figure class="photo color rv"><img src="${u('/img/finance2.webp')}" alt="Muhammad Sarosh Sultan in a suit and tie" loading="lazy" width="900" height="1200"></figure>
+    <aside class="facts light rv"><span class="code">Engagement at a glance</span><dl>
+      <div><dt>Principal</dt><dd>Muhammad Sarosh Sultan, advocate &amp; tax attorney</dd></div>
+      <div><dt>Delivered by</dt><dd>SS Moosa Associates, Karachi (est. 2016)</dd></div>
+      <div><dt>Software</dt><dd>QuickBooks Online · Xero</dd></div>
+      <div><dt>Pricing</dt><dd>Fixed monthly fee, written scope</dd></div>
+      <div><dt>Access</dt><dd>Role-based, revocable, under NDA</dd></div>
+      <div><dt>Cadence</dt><dd>Fixed monthly close + management pack</dd></div>
+    </dl></aside>
     <div class="rv">
       <span class="eyebrow">Who's behind it</span>
       <h2 style="margin:16px 0 22px">Led by a tax attorney, <em>not a call centre.</em></h2>
