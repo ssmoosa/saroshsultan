@@ -26,7 +26,7 @@ jobs:
         run: node build.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://ssmoosa.github.io' }}
-          BASE_PATH: ${{ vars.BASE_PATH || '' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/saroshsultan' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

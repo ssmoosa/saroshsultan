@@ -6,7 +6,7 @@ export default {
   // Final public URL (no trailing slash). Change when the custom domain is connected.
   siteUrl: process.env.SITE_URL || 'https://ssmoosa.github.io',
   // Path prefix if served from a sub-folder (e.g. '/repo-name'). Keep '' for a root domain.
-  basePath: process.env.BASE_PATH || '',
+  basePath: process.env.BASE_PATH ?? '/saroshsultan',
 
   name: 'Muhammad Sarosh Sultan',
   fullName: 'Advocate Muhammad Sarosh Sultan',
