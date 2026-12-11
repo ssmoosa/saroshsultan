@@ -1,0 +1,41 @@
+{
+  "slug": "month-end-close-checklist-us-uk-canada-smes",
+  "title": "The 10-Step Month-End Close Checklist for US, UK and Canadian SMEs",
+  "metaTitle": "Month-End Close Checklist for Small Businesses (US, UK, Canada)",
+  "metaDescription": "A practical month-end close checklist for SMEs, clinics and startups using QuickBooks or Xero, with country notes on 1099s, UK VAT and Making Tax Digital, and Canadian GST/HST.",
+  "category": "Bookkeeping",
+  "cat": "finance",
+  "date": "2026-12-11",
+  "readMins": 6,
+  "excerpt": "Clean books are a process, not a year-end scramble. Here is the close routine we recommend for owner-led businesses on QuickBooks and Xero.",
+  "takeaways": [
+    "A consistent close calendar, with the same steps in the same order every month, prevents most year-end surprises.",
+    "Bank and credit card reconciliations come first. Everything else depends on them.",
+    "Sales tax, VAT and GST/HST should be reconciled monthly even if you file quarterly.",
+    "A one-page management pack (P&L, balance sheet, cash and AR/AP aging) is what turns bookkeeping into decisions."
+  ],
+  "sections": [
+    {
+      "h2": "Why a fixed close calendar matters",
+      "html": "<p>Most small businesses do not have a bookkeeping problem. They have a <strong>timing</strong> problem: transactions are categorised months late, receipts go missing, and the books are rebuilt in a rush before the tax deadline. A fixed close calendar (for example, books closed by the 10th business day of the following month) fixes this.</p>"
+    },
+    {
+      "h2": "The 10-step checklist",
+      "html": "<ol><li><strong>Sync and categorise</strong> every bank feed and card transaction in QuickBooks Online or Xero.</li><li><strong>Reconcile every bank, card and loan account</strong> to the statement balance. Investigate, do not force, any difference.</li><li><strong>Reconcile payment processors</strong> (Stripe, Square, PayPal, Shopify) so fees and payouts are recorded correctly rather than netted.</li><li><strong>Review accounts receivable aging</strong>, chase overdue invoices, and assess any doubtful balances.</li><li><strong>Review accounts payable aging</strong> and confirm all supplier bills for the month are entered.</li><li><strong>Record payroll</strong>, including employer taxes, benefits and any accruals for wages earned but unpaid.</li><li><strong>Post adjusting entries</strong>: prepayments, accruals, depreciation and deferred revenue.</li><li><strong>Reconcile sales tax, VAT or GST/HST</strong> control accounts to the transactions that generated them.</li><li><strong>Review the P&amp;L and balance sheet</strong> against the prior month and budget, and explain material variances.</li><li><strong>Lock the period</strong> and circulate a one-page management pack.</li></ol>"
+    },
+    {
+      "h2": "Country-specific notes",
+      "html": "<h3>United States</h3><ul><li>Collect a Form W-9 from contractors before you pay them, so year-end Form 1099-NEC filing is not a scramble.</li><li>State sales tax obligations depend on where you have nexus, including economic nexus from remote sales. Track sales by state.</li></ul><h3>United Kingdom</h3><ul><li>VAT-registered businesses must keep digital records and file VAT returns through Making Tax Digital compatible software. QuickBooks and Xero both support this.</li><li>Reconcile the VAT control account to the VAT return before submission.</li></ul><h3>Canada</h3><ul><li>Track GST, HST and any provincial sales tax separately by province.</li><li>Input tax credits require supporting invoices with the supplier's GST/HST registration number where applicable. Store them with the transaction.</li></ul><div class=\"callout\"><p><strong>Note.</strong> These are general bookkeeping practices, not tax advice for your specific situation. Filing obligations should be confirmed with your local CPA or accountant.</p></div>"
+    },
+    {
+      "h2": "What a good monthly management pack contains",
+      "html": "<table><thead><tr><th>Report</th><th>The question it answers</th></tr></thead><tbody><tr><td>Profit &amp; loss vs prior month and budget</td><td>Are we making money, and is it trending the right way?</td></tr><tr><td>Balance sheet</td><td>What do we own and owe, and is anything unusual?</td></tr><tr><td>Cash position and 13-week forecast</td><td>Can we meet payroll and commitments?</td></tr><tr><td>AR and AP aging</td><td>Who owes us, and whom do we owe?</td></tr><tr><td>Three to five KPIs</td><td>The numbers that actually drive the business</td></tr></tbody></table>"
+    }
+  ],
+  "faqs": [
+    { "q": "How long should a month-end close take for a small business?", "a": "For most owner-led SMEs with clean bank feeds, a disciplined close can be completed within the first five to ten business days of the following month." },
+    { "q": "Should I use QuickBooks or Xero?", "a": "Both are capable cloud platforms. QuickBooks Online is more common in the US and Canada, while Xero is widely used in the UK. The better choice usually depends on your accountant, integrations and payroll needs." },
+    { "q": "Do I need to reconcile sales tax every month if I file quarterly?", "a": "It is strongly recommended. Monthly reconciliation catches miscoded transactions early, so the quarterly return is a review rather than an investigation." },
+    { "q": "Can an offshore team access my books securely?", "a": "Yes, when access is granted through user roles inside QuickBooks or Xero, rather than by sharing your login, and is backed by a written confidentiality agreement and documented processes." }
+  ]
+}

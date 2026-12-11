@@ -1,0 +1,46 @@
+{
+  "slug": "fbr-srb-notice-response-playbook",
+  "title": "Received an FBR or SRB Notice? A Practical Response Playbook",
+  "metaTitle": "How to Respond to an FBR or SRB Tax Notice in Pakistan — Playbook",
+  "metaDescription": "A step-by-step playbook for handling FBR income tax and sales tax notices and SRB notices: identify the section, diarise deadlines, build the record, and understand the appeal path.",
+  "category": "FBR / SRB",
+  "cat": "tax",
+  "date": "2026-12-11",
+  "readMins": 9,
+  "excerpt": "Most tax disputes are won or lost in the first reply. Here is a disciplined way to read a notice, plan a response and protect your appeal rights.",
+  "takeaways": [
+    "The section number on the notice tells you what the department is actually doing: asking for information, auditing, or amending an assessment.",
+    "Diarise the compliance date the day the notice arrives, and request an adjournment in writing if you need more time.",
+    "Your written reply and supporting documents become the record for any later appeal, so build it as if a tribunal will read it.",
+    "Appeal deadlines are short and strictly applied. Finance Acts change procedures every year, so always check the current law."
+  ],
+  "sections": [
+    {
+      "h2": "Step 1: Identify what kind of notice it is",
+      "html": "<p>Federal income tax notices are issued under the <strong>Income Tax Ordinance, 2001</strong>, federal sales tax notices under the <strong>Sales Tax Act, 1990</strong>, and Sindh sales tax on services notices under the <strong>Sindh Sales Tax on Services Act, 2011</strong> (administered by the Sindh Revenue Board). Start by finding the section quoted on the notice.</p><table><thead><tr><th>Common notice (Income Tax Ordinance)</th><th>What it usually means</th></tr></thead><tbody><tr><td>Section 114</td><td>Requirement to file a return of income</td></tr><tr><td>Section 116</td><td>Requirement to file a wealth statement</td></tr><tr><td>Section 176</td><td>Request for information, documents or records</td></tr><tr><td>Section 177</td><td>Selection for audit</td></tr><tr><td>Section 122</td><td>Proposed amendment of an assessment (often preceded by a show-cause notice)</td></tr><tr><td>Section 161 / 205</td><td>Alleged failure to withhold or deposit tax, and default surcharge</td></tr></tbody></table><p>Sales tax notices commonly relate to <strong>section 11</strong> (assessment of tax and recovery), <strong>section 25</strong> (access to records and audit), and input tax or invoice mismatches identified through the department's systems.</p>"
+    },
+    {
+      "h2": "Step 2: Diarise and control the timeline",
+      "html": "<ul><li>Record the <strong>date of service</strong> and the <strong>compliance date</strong> the day the notice arrives, including notices served electronically through IRIS or the SRB e-portal.</li><li>If the time allowed is unrealistic, file a <strong>written adjournment request</strong> before the due date, giving reasons. Keep proof of submission.</li><li>Never let a show-cause notice lapse unanswered. An order passed ex parte is harder and more expensive to unwind.</li></ul>"
+    },
+    {
+      "h2": "Step 3: Build the record before you write",
+      "html": "<p>Assume your reply will be read later by an appellate authority. Assemble the evidence first:</p><ul><li>Returns, wealth statements and computations for the year in question</li><li>Bank statements and a reconciliation of declared income to deposits</li><li>Withholding statements and challans</li><li>Sales tax returns, invoices and input tax records</li><li>Agreements, ledgers and correspondence that explain the transactions questioned</li></ul><h3>Writing the reply</h3><p>Respond point by point to each allegation, cite the documents you rely on, and object in writing to any jurisdictional or limitation defect. Keep the tone factual. Arguments not raised at this stage can be harder to advance later.</p>"
+    },
+    {
+      "h2": "Step 4: Understand the appeal path",
+      "html": "<p>If an adverse order is passed, the usual income tax appeal route is:</p><ol><li><strong>Commissioner Inland Revenue (Appeals)</strong> under section 127 of the Income Tax Ordinance;</li><li><strong>Appellate Tribunal Inland Revenue</strong> under section 131;</li><li><strong>High Court</strong> by way of a reference on questions of law; and</li><li>in appropriate cases, the <strong>Supreme Court</strong>.</li></ol><p>Sales tax and Sindh sales tax have parallel appellate structures. Each stage has a statutory time limit, and filing late can extinguish the right of appeal, so the deadline should be confirmed against the current law on the day the order is received.</p><div class=\"callout\"><p><strong>Keep in mind.</strong> Pakistan's annual Finance Acts regularly amend procedures, thresholds and appeal forums. Treat this playbook as a framework and verify the current provisions for each case.</p></div>"
+    },
+    {
+      "h2": "Step 5: Prevent the next notice",
+      "html": "<ul><li>Reconcile bank deposits to declared income every quarter, not at year end.</li><li>Match sales tax input claims to suppliers' filed returns before you claim them.</li><li>Keep a single document vault per tax year with returns, challans, statements and notices.</li><li>Automate reminders for return, withholding statement and wealth statement deadlines.</li></ul>"
+    }
+  ],
+  "faqs": [
+    { "q": "What should I do first when I receive an FBR notice?", "a": "Identify the section of the law under which it was issued, record the date of service and compliance date, and gather the documents relevant to the tax year mentioned. If you need more time, request an adjournment in writing before the due date." },
+    { "q": "What is a section 122 notice?", "a": "Section 122 of the Income Tax Ordinance, 2001 allows the Commissioner to amend an assessment. A show-cause notice is normally issued first, giving the taxpayer an opportunity to explain before any amendment is made." },
+    { "q": "Who handles Sindh sales tax on services?", "a": "Sales tax on services in Sindh is administered by the Sindh Revenue Board under the Sindh Sales Tax on Services Act, 2011. Federal sales tax on goods is administered by the FBR under the Sales Tax Act, 1990." },
+    { "q": "Where can I appeal an income tax order in Pakistan?", "a": "The first appeal usually lies to the Commissioner Inland Revenue (Appeals), then to the Appellate Tribunal Inland Revenue, followed by a reference to the High Court on questions of law. Each stage has a strict statutory deadline." },
+    { "q": "Can I ignore a notice if I believe I have no tax liability?", "a": "No. Failing to respond can lead to an ex parte order, penalties or default surcharge. A short, documented reply explaining why no liability arises is far safer than silence." }
+  ]
+}

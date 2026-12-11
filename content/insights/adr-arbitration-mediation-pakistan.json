@@ -1,0 +1,41 @@
+{
+  "slug": "adr-arbitration-mediation-pakistan",
+  "title": "ADR in Pakistan: When Arbitration or Mediation Beats Going to Court",
+  "metaTitle": "ADR in Pakistan: Arbitration vs Mediation for Commercial Disputes",
+  "metaDescription": "An educational guide to alternative dispute resolution in Pakistan: the Arbitration Act 1940, the ADR Act 2017, section 89-A CPC, foreign awards, and how to draft a clause that works.",
+  "category": "ADR",
+  "cat": "litigation",
+  "date": "2026-12-11",
+  "readMins": 7,
+  "excerpt": "Arbitration, mediation and court-annexed ADR explained for business owners, plus a clause-drafting checklist you can take to your next contract negotiation.",
+  "takeaways": [
+    "Domestic arbitration in Pakistan is still primarily governed by the Arbitration Act, 1940.",
+    "Courts can refer civil disputes to ADR under section 89-A of the Code of Civil Procedure, and the ADR Act 2017 provides a statutory framework in the Islamabad Capital Territory.",
+    "Pakistan is a party to the New York Convention, given effect through the Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Act, 2011.",
+    "Most ADR problems start with a poorly drafted dispute clause, which is fixable before a dispute arises."
+  ],
+  "sections": [
+    {
+      "h2": "The three main routes",
+      "html": "<table><thead><tr><th>Route</th><th>Outcome</th><th>Best suited to</th></tr></thead><tbody><tr><td><strong>Negotiation</strong></td><td>Private agreement</td><td>Disputes where the relationship is worth preserving</td></tr><tr><td><strong>Mediation</strong></td><td>Settlement agreement facilitated by a neutral third party</td><td>Commercial, partnership, family business and supplier disputes</td></tr><tr><td><strong>Arbitration</strong></td><td>Binding award by an arbitrator or tribunal</td><td>Technical, high-value or cross-border contracts that need confidentiality and finality</td></tr></tbody></table><p>Each route can also be combined, for example a clause that requires mediation first and arbitration only if mediation fails within a fixed period.</p>"
+    },
+    {
+      "h2": "The legal framework in Pakistan",
+      "html": "<h3>Arbitration Act, 1940</h3><p>Domestic arbitration is still largely governed by this pre-independence statute. It covers arbitration agreements, the appointment of arbitrators, the filing of awards in court, and the limited grounds on which an award can be set aside. Under the 1940 Act, an award is typically made a rule of court before it is enforced as a decree.</p><h3>Section 89-A, Code of Civil Procedure</h3><p>Section 89-A allows a court, with the consent of the parties, to refer a civil dispute to mediation, conciliation or another ADR method. Courts in several provinces have rules and court-annexed centres that support this.</p><h3>Alternative Dispute Resolution Act, 2017</h3><p>This federal statute sets up a structured ADR process, including a panel of neutrals, for specified civil and commercial matters in the Islamabad Capital Territory.</p><h3>Foreign awards</h3><p>Pakistan gives effect to the New York Convention through the <strong>Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Act, 2011</strong>. This matters for any contract with a US, UK, Canadian or Gulf counterparty that chooses a seat outside Pakistan.</p>"
+    },
+    {
+      "h2": "Arbitration or court: how to think about it",
+      "html": "<ul><li><strong>Confidentiality.</strong> Arbitration is private; court files generally are not.</li><li><strong>Expertise.</strong> Parties can appoint an arbitrator with sector knowledge, such as engineering, insurance or banking.</li><li><strong>Speed.</strong> Arbitration can be faster, but only if the clause and procedural timetable are well designed.</li><li><strong>Cost.</strong> Arbitrator and venue fees are borne by the parties, which can make small claims uneconomic.</li><li><strong>Enforcement.</strong> A court decree is enforced directly. An arbitral award may need further court steps before enforcement.</li></ul>"
+    },
+    {
+      "h2": "Drafting a dispute clause that works",
+      "html": "<p>A clause written in a hurry at signing often becomes the first battleground. A workable clause should answer these questions:</p><ol><li><strong>Scope:</strong> does it cover all disputes \"arising out of or in connection with\" the contract?</li><li><strong>Tiering:</strong> is there a negotiation or mediation step first, and for how many days?</li><li><strong>Seat:</strong> which city is the legal seat, since this decides the supervising courts?</li><li><strong>Rules:</strong> ad hoc, or institutional rules such as those of an established arbitration centre?</li><li><strong>Tribunal:</strong> one arbitrator or three, and how are they appointed if a party does not cooperate?</li><li><strong>Language and governing law:</strong> both stated explicitly.</li><li><strong>Interim relief:</strong> can either party still approach a court for urgent injunctions?</li></ol><div class=\"callout\"><p><strong>Educational note.</strong> This article describes the general framework only. The right clause depends on the contract, the counterparty and where assets are located.</p></div>"
+    }
+  ],
+  "faqs": [
+    { "q": "Is arbitration binding in Pakistan?", "a": "Yes. An arbitral award is binding on the parties, and courts can set it aside only on limited grounds such as misconduct or an award that is invalid on its face. Under the Arbitration Act 1940, an award is typically filed in court and made a rule of court before enforcement." },
+    { "q": "Can a Pakistani court send a case to mediation?", "a": "Yes. Under section 89-A of the Code of Civil Procedure, a court may, with the parties' consent, refer a civil dispute to mediation, conciliation or another ADR method." },
+    { "q": "Are foreign arbitral awards enforceable in Pakistan?", "a": "Pakistan is a party to the New York Convention, implemented through the Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Act, 2011, which provides the framework for recognising and enforcing foreign awards." },
+    { "q": "What is the difference between mediation and arbitration?", "a": "A mediator helps the parties reach their own settlement and cannot impose a decision. An arbitrator hears the case and issues a binding award." }
+  ]
+}
